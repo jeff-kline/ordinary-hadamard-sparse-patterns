@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\pdftrailerid{}
+\usepackage[hmargin=1in,vmargin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\title{Sparse sign patterns in ordinary Hadamard matrices}
+\author{Jeffery Kline}
+\date{Version 0.1.0, local release candidate, December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every real Hadamard matrix of order $n\ge16s2^w$ contains every $s$ by $s$ pattern with at most $w$ prescribed signs in each column, up to ordering the selected rows and columns. All entries keep their original signs. The same bound on the stable rank suffices in a rectangular sign matrix, and the embedding can be found in deterministic polynomial time. For fixed $w$ the side of the pattern can therefore grow linearly with the order. For $1\le w\le s/2$, a repeated-column pattern in Sylvester matrices gives a necessary host size within a factor of $32$ of this sufficient bound. We also re-derive a consequence of classical Paley character-sum estimates for normalized type-I matrices.
+\end{abstract}
+
+\section{Selecting rows}
+Let $H$ be a square sign matrix with $HH^\top=nI$. A pattern has entries in $\{+1,-1,*\}$. An embedding consists of two injections $r,c\colon[s]\to[n]$ such that $H_{r(i),c(j)}=P_{ij}$ at every prescribed position. Each injection can order its own indices, and their images may overlap. For an $N$ by $n$ host the two injections take values in $[N]$ and $[n]$, respectively. There is no row-degree bound.
+
+Write $\lambda=\|A\|_{\rm op}^2/N$ for an $N$ by $n$ sign matrix $A$. Its stable rank is $\rho=\|A\|_F^2/\|A\|_{\rm op}^2=n/\lambda$. Testing on a column coordinate gives $\lambda\ge1$, and $\rho\le\min(N,n)$. An ordinary Hadamard matrix of order $n$ has $\rho=n$.
+
+\begin{theorem}
+Let $s\ge1$ and $0\le w\le s$ be integers. Every sign pattern of side $s$ with at most $w$ prescriptions per column embeds without switches in every rectangular sign matrix $A$ of stable rank $\rho\ge16s2^w$. In particular, every real Hadamard matrix of order $n\ge16s2^w$ contains such an embedding.
+\end{theorem}
+\begin{proof}
+Choose a uniform injection of the $s$ rows into $[N]$. For one target column expose just its $t\le w$ constrained row images, in a fixed order. They are sampled without replacement. Write $m_j$ for the candidate pool size after $j$ reveals, with $m_0=n$. If the present pool is $S$ of size $m$, the next required sign $\sigma$ and row $r$ give
+\[
+ m'=\tfrac12\Big(m+\sigma\sum_{c\in S}A_{rc}\Big),\qquad
+ \sum_{r=1}^N\Big(\sum_{c\in S}A_{rc}\Big)^2=\|A{\bf1}_S\|_2^2\le\lambda Nm.
+\]
+The next row is uniform over at least $N-t+1$ choices. Restrict the nonnegative sum to those choices and divide by $4(N-t+1)$ to bound the conditional mean square of $m'-m/2$. Dividing further by $(\sqrt{m'}+\sqrt{m/2})^2\ge m/2$ gives
+\[
+ \|\sqrt{m_j}-2^{-1/2}\sqrt{m_{j-1}}\|_2
+ \le\sqrt{\lambda N/[2(N-t+1)]}.
+\]
+An empty pool has zero discrepancy. Telescope with weights $2^{-(t-j)/2}$ and apply the triangle inequality in $L^2$ to get
+\[
+ \|\sqrt{m_t}-\sqrt{n2^{-t}}\|_2
+ \le(1+\sqrt2)\sqrt{\lambda N/(N-t+1)}.
+\]
+Since $N\ge16s$ and $n2^{-t}\ge16\lambda s$, a pool smaller than $s$ has square-root discrepancy greater than $3\sqrt{\lambda s}$. The second-moment inequality and a union bound over all $s$ columns show that every pool contains at least $s$ candidates with probability at least
+\[
+ p_0=1-\frac{16(1+\sqrt2)^2}{135}>0.309 .
+\]
+A column with $t=0$ always has $n$ candidates. Greedy choice of distinct representatives completes the embedding.
+\end{proof}
+For example, retain $N$ rows and $n$ columns of an ordinary Hadamard matrix of order $h$. Restriction cannot increase the operator norm $\sqrt h$, so $Nn/h\ge16s2^w$ suffices in the retained rectangle.
+
+\paragraph{Finding the indices.}
+For an explicitly supplied host, sample fresh row injections until each column has at least $s$ candidates. Store its first $s$ matches and then choose distinct representatives greedily. A column with no constraints may use $[s]$. With $K$ prescribed entries, preprocessing the pattern and testing a trial costs $O(nK+s^2)$ expected word operations after reading the host, with random access and uniform random index generation. Rejection of duplicate row draws costs $O(s^2)$ even using a list, since $s\le N/16$. Independent trials use at most $1/p_0<3.24$ trials in expectation.
+
+There is also a deterministic polynomial-time algorithm. Assign rows in target order. For a column at its $j$th of $t$ constraints, charge the candidate row $(3/4)^{t-j}D_j$, where $D_j=(2m'-m)^2/(2m)$, taken as zero at $m=0$. Choose an unused row minimizing the sum of active charges. The average $D_j$ over unused rows is at most $\lambda N/[2(N-s+1)]$ by the same norm estimate. Summing the geometric weights bounds the total charge by $2s\lambda N/(N-s+1)$. For each column the squared one-step discrepancy is at most $D_j$. Weighted Cauchy--Schwarz in the telescoping sum gives
+\[
+ (\sqrt{m_t}-\sqrt{n2^{-t}})^2\le
+ \Big(\sum_{j=1}^t(2/3)^{t-j}\Big)\sum_{j=1}^t(3/4)^{t-j}D_j.
+\]
+Thus the squared final discrepancies sum to at most $6s\lambda N/(N-s+1)\le 32\lambda s/5$. A single deficient pool would contribute more than $9\lambda s$. Pool scans compute the scores exactly: at each round clear denominators by $2\cdot4^w$ times the product of positive active pool sizes. These integers have polynomial bit length in the explicit input. Neither algorithm needs the value of the operator norm.
+
+\paragraph{What can be counted.}
+There are at least $p_0(N)_s\,s!$ ordered embeddings, where $(N)_s=N(N-1)\cdots(N-s+1)$. Indeed, at least that fraction $p_0$ of row injections leave at least $s,s-1,\ldots,1$ choices at successive column selections. A uniform random-sign asymptotic fails even for $w=1$. In the normalized Sylvester host $n=2^d$, take $s=2d$ and prescribe $+$ across just the first target row ($K=s$). Mapping it to the constant host row alone gives $(n-1)_{s-1}(n)_s$ embeddings. For large $d$ the theorem applies, and this contribution exceeds the random-sign benchmark $(n)_s^2 2^{-s}$ by a factor $2^s/n=n$.
+
+
+For an ordinary Hadamard host, if whole-row sign changes are allowed before extraction, the constant $16$ can be replaced by $4$. Choose the same row injection and independent fair signs for its slots. A specified column with $t$ entries now has expected pool size $\mu=n2^{-t}$. Two different host columns agree on exactly half the rows. The probability that both match is $2^{-t}\binom{n/2}{t}/\binom nt\le4^{-t}$. The pool thus has variance at most $\mu$. For $\mu\ge4s$ the probability that its size falls below $s$ is at most $\mu/(\mu-s)^2\le4/(9s)$. Finish as above. Appendix A.2 of \cite{kline} used switches and sampling with replacement to plant a mark away from a diagonal. The row injections used here remove the collision cost for independent row and column index sets.
+
+\section{Two obstructions}
+\begin{proposition}
+For $1\le w<s$, there is a pattern as above whose embedding in a Sylvester matrix requires $n\ge(s-w)2^w$, even with arbitrary whole-row switches.
+\end{proposition}
+\begin{proof}
+On $w$ common rows identify $+$ with $0$ and $-$ with $1$. Require one column of each binary unit-vector type and $s-w$ all-zero columns. Leave all other positions free. In the Sylvester matrix $H_{xy}=(-1)^{x\cdot y}$ of order $2^d$, the restrictions to those rows, with possible switches, are $Ay+b$ for $y\in\mathbb F_2^d$. Their image is affine and contains zero and every unit vector. Hence $A$ has rank $w$. The fiber at zero contains exactly $2^{d-w}$ columns, and must supply $s-w$ distinct choices.
+\end{proof}
+
+Thus the sufficient order of Theorem 1 is within a factor of $32$ of this necessary scale when $1\le w\le s/2$. Since a Sylvester matrix has stable rank equal to its order, this also gives worst-case sharpness for the general theorem. The comparison uses square hosts and gives no lower bound for any prescribed rectangular aspect ratio other than one. Repetition also matters in the construction of Banica, Nechita and Schlenker \cite[Prop.~2.2]{bns}, who obtain a Walsh host for a fully specified matrix.
+
+For a second illustration, we specialize the classical Paley signature estimate to a bordered Hadamard matrix. Ananchuen and Caccetta expand the same mixed-sign product for Paley tournaments \cite{act}. We include the derivation to account for the border row and column.
+
+\begin{proposition}[Paley illustration, re-derived from classical estimates]
+Let $q\equiv3\bmod4$ be an odd prime power. In the normalized Paley type-I host of order $q+1$, prescribe $s-1$ all-positive columns and one all-negative column on $w$ common rows, with all remaining entries free ($s\ge2$, $1\le w\le s$). Even allowing row switches, an embedding requires
+\[
+ s-1\le q2^{-w}+(w/2-1+2^{-w})\sqrt q+w+1 .
+\]
+\end{proposition}
+\begin{proof}
+Use the usual all-positive border and finite core $\chi(x-r)$ off the diagonal, where $\chi$ is the quadratic character. Both signs appear on every constrained row, excluding the constant border row even after a switch. The $w$ selected finite rows have distinct labels $r_i$. After undoing switches, the repeated columns all require one fixed signature $\varepsilon\in\{\pm1\}^w$. At $x\notin\{r_1,\ldots,r_w\}$ its indicator is
+\[
+ F(x)=2^{-w}\prod_{i=1}^w(1+\varepsilon_i\chi(x-r_i)).
+\]
+Take $\chi(0)=0$. The factors are nonnegative everywhere, so $\sum_{x\in\mathbb F_q} F(x)+w+1$ bounds the pool, including the exceptional diagonal positions and the border column. In the expansion the constant term contributes $q2^{-w}$. A nonempty subset of $k$ indices gives a squarefree product of $k$ distinct linear factors. The multiplicative character bound gives absolute sum at most $(k-1)\sqrt q$ \cite[Lemma~3.1]{ac}. Summing the errors uses $2^{-w}\sum_{k=1}^w\binom wk(k-1)=w/2-1+2^{-w}$.
+\end{proof}
+In particular $s=O(q2^{-w})$ when $w2^w\le\sqrt q$. This recovers the necessary scale in a more restricted range than the Sylvester argument. Prescribed-signature estimates have a long history in Paley adjacency theory \cite{beh,ac}.
+
+\section{Relation to earlier embedding results}
+Frankl, R\"odl and Wilson \cite[Thm.~1.4 and Lemma~3.3]{frw} count fixed fully specified matrices and use second moments of signature counts. Their Theorem 1.8 counts fully induced graphs on $\ell\le(1/2-\delta)\log_2 N$ vertices, for fixed $\delta>0$, in an $N$-uniform ordinary graph on $N$ vertices. Our bipartite host has empty within-part cuts. Our pattern has $2s$ vertices and restricts degrees on one side. At fixed $w$ its side can grow linearly with $n$. Lee's one-sided bounded-degree embedding theorem \cite[Thm.~1.3]{lee} gives a related exponential dependence at density one half for edge-preserving embeddings. Here both signs may be prescribed in a single column. The induced counting lemma of Conlon, Fox and Zhao \cite[Thm.~9.2]{cfz} allows edges and nonedges for a fixed target with target-dependent parameters. Theorem~1 assumes a given host.
+
+\paragraph{Choosing the host.}
+Seberry and Mitrouli \cite[Thm.~2]{sm} credit Warwick de Launey with the result that every sign matrix occurs in some Hadamard matrix. Craigen \cite{craigen} embeds any $a$ by $b$ sign matrix in a host of order $h(a)h(b)$, where $h(t)$ is the least Hadamard order at least $t$. Since Sylvester orders include all powers of two, $h(s)<2s$. Thus every full sign square of side $s$ has some host of order less than $4s^2$. W. D. Wallis \cite{wallis} had already given the square bound $h(s)^2$ in binary notation. In Theorem~1 the host can be chosen in advance. Every Hadamard matrix of order $n\ge16s2^w$ contains every pattern of side $s$ with at most $w$ signs prescribed per column.
+
+\paragraph{Fully specified patterns.}
+In the complete-pivoting literature, Day and Peterson studied growth in Gaussian elimination \cite{dp}, Koukouvinos, Mitrouli and Seberry computed Hadamard minors \cite{kms}, and Mitrouli tested specific determinant-maximizing designs of orders 5 through 8 \cite{mit}. At $w=s$ the sufficient condition is $16s2^s\le n$. For $n\ge2$, put $L=\log_2 n$. Then it suffices that $1\le s\le\lfloor L-\log_2 L-4\rfloor$, since then $s\le L$ and $2^s\le n/(16L)$. Banica--Nechita--Schlenker \cite[Prop.~2.2]{bns} place every full sign square of side $s$ in a Walsh host of order $2^{s+\lceil\log_2 s\rceil}$, or $2^s$ for distinct columns. Proposition~2 requires $w<s$ and leaves sharpness at $w=s$ open here.
+
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1pt}
+\bibitem{ac} W. Ananchuen and L. Caccetta, \href{https://doi.org/10.1017/S000497270001385X}{A note on graphs with a prescribed adjacency property}, \emph{Bull. Austral. Math. Soc.} \textbf{50} (1994), 5--15.
+\bibitem{act} W. Ananchuen and L. Caccetta, \href{https://combinatorialpress.com/article/ars/Volume%20036/volume-36-paper-8.pdf}{On tournaments with a prescribed property}, \emph{Ars Combin.} \textbf{36} (1993), 89--96.
+\bibitem{bns} T. Banica, I. Nechita and J.-M. Schlenker, \href{https://arxiv.org/abs/1311.0764}{Submatrices of Hadamard matrices: complementation results}, \emph{Electron. J. Linear Algebra} \textbf{27} (2014), 197--212.
+\bibitem{beh} A. Blass, G. Exoo and F. Harary, \href{https://doi.org/10.1002/jgt.3190050414}{Paley graphs satisfy all first-order adjacency axioms}, \emph{J. Graph Theory} \textbf{5} (1981), 435--439.
+\bibitem{cfz} D. Conlon, J. Fox and Y. Zhao, \href{https://doi.org/10.1016/j.aim.2013.12.004}{Extremal results in sparse pseudorandom graphs}, \emph{Adv. Math.} \textbf{256} (2014), 206--290.
+\bibitem{craigen} R. Craigen, \href{https://doi.org/10.1080/03081089108818059}{Embedding rectangular matrices in Hadamard matrices}, \emph{Linear Multilinear Algebra} \textbf{29} (1991), 91--92.
+\bibitem{wallis} W. D. Wallis, \href{https://doi.org/10.1080/03081088608817732}{Embedding matrices in Hadamard matrices}, \emph{Linear Multilinear Algebra} \textbf{19} (1986), 387--388.
+\bibitem{sm} J. Seberry and M. Mitrouli, \href{https://doi.org/10.1007/s12095-010-0036-9}{Some remarks on Hadamard matrices}, \emph{Cryptogr. Commun.} \textbf{2} (2010), 293--306.
+\bibitem{frw} P. Frankl, V. R\"odl and R. M. Wilson, \href{https://doi.org/10.1016/0095-8956(88)90040-8}{The number of submatrices of a given type in a Hadamard matrix and related results}, \emph{J. Combin. Theory Ser. B} \textbf{44} (1988), 317--328.
+\bibitem{kline} J. Kline, \href{https://doi.org/10.5281/zenodo.24787793}{A polynomial threshold for two-sided modular Hadamard matrices}, version 0.2.0, Zenodo (2026), DOI 10.5281/zenodo.24787793.
+\bibitem{lee} C. Lee, \href{https://doi.org/10.4007/annals.2017.185.3.2}{Ramsey numbers of degenerate graphs}, \emph{Ann. of Math.} (2) \textbf{185} (2017), 791--829.
+\bibitem{dp} J. Day and B. Peterson, \href{https://doi.org/10.1080/00029890.1988.11972038}{Growth in Gaussian elimination}, \emph{Amer. Math. Monthly} \textbf{95} (1988), 489--513.
+\bibitem{kms} C. Koukouvinos, M. Mitrouli and J. Seberry, \href{https://doi.org/10.1016/S0024-3795(01)00249-X}{An algorithm to find formulae and values of minors for Hadamard matrices}, \emph{Linear Algebra Appl.} \textbf{330} (2001), 129--147.
+\bibitem{mit} M. Mitrouli, \href{https://doi.org/10.1016/j.laa.2010.10.028}{D-optimal designs embedded in Hadamard matrices and their effect on the pivot patterns}, \emph{Linear Algebra Appl.} \textbf{434} (2011), 1761--1772.
+\end{thebibliography}
+\endgroup
+\end{document}

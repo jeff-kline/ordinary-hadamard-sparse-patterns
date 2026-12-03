@@ -1,0 +1,7 @@
+# Rectangular theorem and algorithms, 3 December 2026
+
+One fresh OpenAI Codex AI examiner received only the statements in stage 1. Its initial report was recorded before proof exposure, SHA-256 8533bbfa9adc891e0117cef0936aeae895f25404db735a5dbcb3afc29a489971. [Stage 1](stable-rank-initial.md)
+
+In stage 2 the examiner checked the TeX at SHA-256 c649def739906399bf1ab22cc5158264d22f92ce558393b9e2fee7a905fd8f76 with an allocation of four wall minutes and 30 CPU seconds. It verified the normalization of the operator norm, the uniform marginal row injection, the root discrepancy including empty pools, the success probability, the expected operation count under the stated word model, exact denominator clearing and the deterministic charge budget. It also verified the ordered embedding lower bound and the normalized Sylvester counterexample to a uniform random-sign asymptotic. No mathematical corrections were requested. The bibliography was reformatted immediately after this read. Later edits and the consolidated review are recorded in the [local candidate audit](local-candidate.md). Historical priority, outside expert review and code execution were outside the examiner's assignment.
+
+Separately, the coordinator ran the existing demonstration census and the new deterministic and randomized witness checks on square, tall, wide and truncated sign matrices, with a rejected trial as a negative control. Run `make verify` to reproduce these checks. [Paper](../paper/main.pdf) · [Checks](../code/verify-embedding.cjs)

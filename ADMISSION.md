@@ -1,6 +1,6 @@
 # Admission record
 
-**Current verdict: NOT YET ADMITTED.** Local release candidate v0.1.0-rc.3, 3 December 2026. Jeffery Kline. Prepared under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html).
+**Current verdict: NOT YET ADMITTED.** Local release candidate v0.1.0-rc.4, 3 December 2026. Jeffery Kline. Prepared under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html).
 
 | Gate | State | Evidence |
 | --- | --- | --- |

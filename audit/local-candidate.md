@@ -22,3 +22,9 @@ Both checkers passed, and visual inspection covered the five-page reading copy. 
 The only manuscript changes from rc.2 are two sentences in §3. Seberry and Mitrouli’s Question 1 asks for a bound in a Sylvester host. A D-optimal sign matrix is nonsingular, so its columns meet the distinctness hypothesis in Banica–Nechita–Schlenker, Proposition 2.2. Their bound is a Sylvester host of order $2^m$. Substitution of $s=w=m$ in Theorem 1 gives the stated guarantee for every Hadamard host of order at least $16m2^m$. Both cited sources already appear in the bibliography. [Question 1](https://documents.uow.edu.au/~jennie/WEBPDF/2010_06.pdf#page=6) · [Proposition 2.2](https://arxiv.org/pdf/1311.0764#page=5)
 
 The coordinator checked the typeset comparison on page 4, the references, and the five-page count. Both checkers passed. All 27 README formulas match the verified rc.2 rendering.
+
+## Revised candidate v0.1.0-rc.4
+
+The coordinator checked the direction of the order bound against the example following Question 1. In §2.4 the authors describe testing one representative of every Hadamard equivalence class at orders 12, 16, 20, 24 and 28. For order-five designs, Table 1 reports counts of 1, 5, 3, 60 and 487, respectively, matching the number of classes at each order. Recognition by maximal determinant allows equivalent copies of the design. The revised §3 gives the explicit every-host threshold 2560 for exact signs. [Source, Table 1 and Question 1](https://documents.uow.edu.au/~jennie/WEBPDF/2010_06.pdf#page=5)
+
+The manuscript diff is confined to §3. The prior checks of the abstract, README formulas, proofs and algorithms still apply. The README prose is identical to rc.3. The local verifier ran both Node.js checkers and inspected the two affected PDF pages.

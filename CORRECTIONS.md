@@ -7,3 +7,5 @@ Version 0.1.0 is a local candidate. After publication, substantive revisions rec
 The local tag `v0.1.0-rc.2` identifies the approved five-page reading copy, with revised definitions, abstract and README. The first candidate is retained at `v0.1.0-rc.1`.
 
 Local candidate `v0.1.0-rc.3` adds the comparison with Seberry and Mitrouli’s Question 1 to §3.
+
+Local candidate `v0.1.0-rc.4` clarifies which order is bounded in Seberry and Mitrouli’s Question 1 and compares their Table 1 with the exact-sign conclusion of Theorem 1.

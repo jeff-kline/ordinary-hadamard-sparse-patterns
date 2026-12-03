@@ -16,3 +16,9 @@ The local comparison uses fully specified square inputs for the quadratic bound 
 The author approved the five-page draft on 3 December 2026. The coordinator compared the revised abstract, definitions, theorem statement and README with the first candidate. The revised definition of embedding requires exact agreement at each prescribed position. The rectangular threshold, deletion hypothesis, Sylvester range and normalization of the Paley example agree with the proofs. The TeX from the first proof through the bibliography is byte-identical to rc.1, as are the code, demo and Makefile.
 
 Both checkers passed, and visual inspection covered the five-page reading copy. GitHub’s Markdown preview changed TeX spacing into commas in several README formulas. Explicit multiplication and a TeX inequality in the README preserve all 27 formulas exactly in the renderer. The [verification record](../VERIFICATION.md) pins the approved reading copy.
+
+## Revised candidate v0.1.0-rc.3
+
+The only manuscript changes from rc.2 are two sentences in §3. Seberry and Mitrouli’s Question 1 asks for a bound in a Sylvester host. A D-optimal sign matrix is nonsingular, so its columns meet the distinctness hypothesis in Banica–Nechita–Schlenker, Proposition 2.2. Their bound is a Sylvester host of order $2^m$. Substitution of $s=w=m$ in Theorem 1 gives the stated guarantee for every Hadamard host of order at least $16m2^m$. Both cited sources already appear in the bibliography. [Question 1](https://documents.uow.edu.au/~jennie/WEBPDF/2010_06.pdf#page=6) · [Proposition 2.2](https://arxiv.org/pdf/1311.0764#page=5)
+
+The coordinator checked the typeset comparison on page 4, the references, and the five-page count. Both checkers passed. All 27 README formulas match the verified rc.2 rendering.

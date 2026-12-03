@@ -1,6 +1,6 @@
 # Sparse sign patterns in ordinary Hadamard matrices
 
-Jeffery Kline · Local release candidate v0.1.0-rc.2 · 3 December 2026
+Jeffery Kline · Local release candidate v0.1.0-rc.3 · 3 December 2026
 
 A Hadamard matrix is a square matrix of $\pm1$ entries whose rows are mutually orthogonal. Draw an $s\times s$ grid and write $+1$ or $-1$ in some of its cells, at most $w$ in each column, leaving the rest blank. Every Hadamard matrix of order $n\ge16s\cdot 2^w$ has $s$ rows and $s$ columns which, taken in a suitable order, form a submatrix that agrees with the grid at every sign. No entry of the Hadamard matrix is changed. For fixed $w$, the side $s$ can therefore grow in proportion to $n$.
 

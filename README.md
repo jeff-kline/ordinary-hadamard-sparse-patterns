@@ -1,6 +1,12 @@
 # Sparse sign patterns in ordinary Hadamard matrices
 
-Jeffery Kline · Version 0.1.0 · 3 December 2026
+Jeffery Kline
+
+**Status: version 0.1.0 admitted 2026-12-03.** The archive has been verified. Independent expert review is pending.
+
+[![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24802862.svg)](https://doi.org/10.5281/zenodo.24802862)
+
+[Release v0.1.0](https://github.com/jeff-kline/ordinary-hadamard-sparse-patterns/releases/tag/v0.1.0) · [All versions](https://doi.org/10.5281/zenodo.24802861) · [Site entry](https://jeff-kline.github.io/#project-ordinary-hadamard-sparse-patterns)
 
 A Hadamard matrix is a square matrix of $\pm1$ entries whose rows are mutually orthogonal. Draw an $s\times s$ grid and write $+1$ or $-1$ in some of its cells, at most $w$ in each column, leaving the rest blank. Every Hadamard matrix of order $n\ge16s\cdot 2^w$ has $s$ rows and $s$ columns which, taken in a suitable order, form a submatrix that agrees with the grid at every sign. No entry of the Hadamard matrix is changed. For fixed $w$, the side $s$ can therefore grow in proportion to $n$.
 
@@ -23,11 +29,11 @@ Seberry and Mitrouli credit Warwick de Launey with the result that every sign ma
 
 ## Paper and example
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Interactive demonstration](demo/index.html) · [Worked example](demo/matrix-walkthrough.png)
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Try the order-8 demo](https://jeff-kline.github.io/demos/ordinary-hadamard-sparse-patterns/) · [Worked example](demo/matrix-walkthrough.png)
 
 The demonstration places six prescribed signs in the order-eight Sylvester matrix. It cycles through all 31 matches with both index triples increasing. Under the paper’s convention the same pattern has 1,680 ordered embeddings.
 
-Run `make verify` with Node.js to reproduce both counts and exercise the randomized and deterministic algorithms on square, tall, wide and truncated hosts. [Algorithms](code/embedding.cjs) Run `make paper` with pdfLaTeX to rebuild the paper. The theorem has had internal AI proof review. Independent expert review is pending. [Proof review](audit/proof-review.md)
+Run `make verify` with Node.js to reproduce both counts and exercise the randomized and deterministic algorithms on square, tall, wide and truncated hosts. [Algorithms](code/embedding.cjs) Run `make paper` with pdfLaTeX to rebuild the paper. The theorem has had internal AI proof review. [Proof review](audit/proof-review.md)
 
 [Review of the stable-rank theorem, algorithms and count](audit/stable-rank-review.md)
 

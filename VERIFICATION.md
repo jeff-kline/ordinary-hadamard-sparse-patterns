@@ -13,4 +13,6 @@ The second command rebuilds the five-page PDF from TeX with fixed time settings.
 
 The finite examples exercise the code and its counting conventions. The general guarantee and the worst-case obstruction are proved in the paper. [Proof review](audit/proof-review.md) · [Algorithm and stable-rank review](audit/stable-rank-review.md)
 
-The local candidate used Node.js v24.22.3, GNU Make 3.81 and pdfTeX 1.40.22 (TeX Live 2021). Its reading copy has SHA-256 `8bf8f4bdbdc0041790b903c03ff2f57c10b58960ad51d5e6a6e5fb7a593e437b`. The [SHA-256 manifest](MANIFEST.sha256) also pins both checkers, their implementation and the interactive demo. From a clean extraction, run `shasum -a 256 -c MANIFEST.sha256` after rebuilding to verify that the regenerated PDF matches the frozen copy.
+The archived edition used Node.js v24.22.3, GNU Make 3.81 and pdfTeX 1.40.22 (TeX Live 2021). Its tagged PDF has SHA-256 `8bf8f4bdbdc0041790b903c03ff2f57c10b58960ad51d5e6a6e5fb7a593e437b`. The [SHA-256 manifest](MANIFEST.sha256) also pins both checkers, their implementation and the interactive demo. From a clean extraction, run `shasum -a 256 -c MANIFEST.sha256` after rebuilding to verify that the regenerated PDF matches the copy in that checkout.
+
+The postpublication reading copy includes the version DOI on the title page. Its SHA-256 is `3317f7b12451272e4c27a0acf62527511da9cdf05130ba85cb1a65a4ac41a467`. The archive comparison and its checksums are recorded in the [admission record](ADMISSION.md).

@@ -3,6 +3,15 @@ message: "Please cite Jeffery Kline's paper when using its algorithms or verific
 title: "Sparse sign patterns in ordinary Hadamard matrices"
 type: software
 version: 0.1.0
+date-released: 2026-12-03
+doi: "10.5281/zenodo.24802862"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24802862"
+    description: "Version 0.1.0"
+  - type: doi
+    value: "10.5281/zenodo.24802861"
+    description: "All versions"
 repository-code: "https://github.com/jeff-kline/ordinary-hadamard-sparse-patterns"
 authors:
   - family-names: Kline

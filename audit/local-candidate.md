@@ -10,3 +10,9 @@ Jeffery Kline authorized the some-host comparison and the local audit and freeze
 | Reading copy and metadata | The revised note fits four pages. Rendered-page inspection covered the title and historical comparison. PDF text extraction preserves the author name, ligatures and cited names. The PDF uses embedded Type 1 fonts. The GitHub preview recognized all 14 inline math spans in the README. | The [verification record](../VERIFICATION.md) pins the compiled PDF. Citation metadata describe the local candidate and intended repository. |
 
 The local comparison uses fully specified square inputs for the quadratic bound and an upper bound on prescribed signs per column for the uniform theorem. The latter applies to any supplied Hadamard host satisfying the size condition. It asserts no new ordinary Hadamard orders.
+
+## Revised candidate v0.1.0-rc.2
+
+The author approved the five-page draft on 3 December 2026. The coordinator compared the revised abstract, definitions, theorem statement and README with the first candidate. The revised definition of embedding requires exact agreement at each prescribed position. The rectangular threshold, deletion hypothesis, Sylvester range and normalization of the Paley example agree with the proofs. The TeX from the first proof through the bibliography is byte-identical to rc.1, as are the code, demo and Makefile.
+
+Both checkers passed, and visual inspection covered the five-page reading copy. GitHub’s Markdown preview changed TeX spacing into commas in several README formulas. Explicit multiplication and a TeX inequality in the README preserve all 27 formulas exactly in the renderer. The [verification record](../VERIFICATION.md) pins the approved reading copy.

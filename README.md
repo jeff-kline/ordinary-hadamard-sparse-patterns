@@ -1,19 +1,21 @@
 # Sparse sign patterns in ordinary Hadamard matrices
 
-Jeffery Kline · Local release candidate v0.1.0 · 3 December 2026
+Jeffery Kline · Local release candidate v0.1.0-rc.2 · 3 December 2026
 
-Choose any ordinary Hadamard matrix of order $n$. If $n\ge16s2^w$, its rows and columns can be selected and ordered to match any square pattern of side $s$ with at most $w$ signs specified in each column. Every selected entry keeps its original sign. For fixed $w$, the side of the pattern can grow in proportion to the order of the matrix. A deterministic algorithm finds the indices. The same theorem applies to a rectangular sign matrix when its stable rank is at least $16s2^w$. From a Hadamard matrix of order $h$, you can delete any rows and columns and still have the guarantee if the rectangle you keep has at least $16hs2^w$ entries.
+A Hadamard matrix is a square matrix of $\pm1$ entries whose rows are mutually orthogonal. Draw an $s\times s$ grid and write $+1$ or $-1$ in some of its cells, at most $w$ in each column, leaving the rest blank. Every Hadamard matrix of order $n\ge16s\cdot 2^w$ has $s$ rows and $s$ columns which, taken in a suitable order, form a submatrix that agrees with the grid at every sign. No entry of the Hadamard matrix is changed. For fixed $w$, the side $s$ can therefore grow in proportion to $n$.
+
+The same conclusion holds in any rectangular $\pm1$ matrix whose stable rank is at least $16s\cdot 2^w$. In particular, you may delete any rows and columns of a Hadamard matrix of order $h$. The guarantee still holds if the remaining $N\times n$ block has $Nn\ge16hs\cdot 2^w$. A randomized algorithm and a deterministic polynomial-time algorithm find the rows and columns. The bound is close to best possible: for $1\le w\le s/2$, some grids need order at least $(s-w)2^w$ in Sylvester matrices, within a factor of $32$ of the sufficient bound.
 
 ## What is new
 
-Frankl, Rödl and Wilson counted occurrences of fixed sign patterns in Hadamard matrices. An earlier modular Hadamard construction used row switches to place a sparse pattern in an ordinary host. [Earlier construction, Appendix A.2](https://doi.org/10.5281/zenodo.24787793)
+Frankl, Rödl and Wilson counted how often a fixed, fully specified sign pattern occurs in a Hadamard matrix. Appendix A.2 of the earlier modular Hadamard paper placed a sparse pattern in an ordinary Hadamard matrix after changing the signs of some rows. [Earlier construction, Appendix A.2](https://doi.org/10.5281/zenodo.24787793)
 
-- The principal result is an explicit refinement for patterns of growing side. The bound depends on how many signs a column prescribes, even if a row prescribes all its signs. The proof works in every given host without row or column switches.
-- For an $N$ by $n$ sign matrix, the stable rank is $Nn$ divided by the square of its largest singular value. This extends the theorem to rectangular pieces of Hadamard matrices. The randomized algorithm needs fewer than 3.24 trials on average under the theorem’s hypothesis.
-- A repeated-column pattern in a Sylvester matrix gives a necessary host size within a factor of 32 of the sufficient bound for $1\le w\le s/2$. The Paley example re-derives an obstruction from classical character-sum estimates over a more restricted range.
-- For a fully specified square, the sufficient condition becomes $16s2^s\le n$. The Sylvester obstruction above requires $w<s$.
+- The main theorem is an explicit bound for patterns whose side grows with the order. The bound depends on the side of the pattern and the maximum number of prescribed signs in a column. A row may be fully specified. It holds in every Hadamard matrix of the given order, and no signs are changed.
+- The stable rank of an $N\times n$ sign matrix is $Nn$ divided by the square of its largest singular value. The theorem holds whenever the stable rank is at least $16s\cdot 2^w$, which extends it to rectangular pieces of Hadamard matrices. Under that hypothesis the randomized algorithm needs fewer than 3.24 trials on average.
+- In Sylvester matrices, a pattern with repeated columns needs a host within a factor of 32 of the sufficient bound when $1\le w\le s/2$. For normalized Paley type-I matrices the paper re-derives a similar obstruction, over a narrower range, from classical character-sum estimates.
+- For a fully specified square ($w=s$), the sufficient condition is $16s\cdot 2^s\le n$. The Sylvester obstruction needs $w\lt s$, so the paper leaves sharpness at $w=s$ open.
 
-Related graph theorems count induced patterns in specific size ranges or embed growing targets with a degree bound on one side and prescribe edges only. The bounded search found no statement giving this stable-rank guarantee for both signs. Historical priority remains open. [Spectral and jumbled-graph comparison](audit/spectral-priority.md) · [Hadamard and design literature](audit/graph-priority.md)
+Related graph theorems count induced copies in particular size ranges, or embed growing targets with a degree bound on one side but prescribe edges only. The bounded search found no statement of this stable-rank guarantee with both signs prescribed. Historical priority remains open. [Spectral and jumbled-graph comparison](audit/spectral-priority.md) · [Hadamard and design literature](audit/graph-priority.md)
 
 ## Earlier work on choosing the host
 

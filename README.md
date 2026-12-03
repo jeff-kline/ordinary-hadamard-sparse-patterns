@@ -38,3 +38,7 @@ Run `make verify` with Node.js to reproduce both counts and exercise the randomi
 [Review of the stable-rank theorem, algorithms and count](audit/stable-rank-review.md)
 
 [Verification instructions](VERIFICATION.md) · [Release status](ADMISSION.md) · [Corrections](CORRECTIONS.md)
+
+## Citation
+
+Jeffery Kline, *Sparse sign patterns in ordinary Hadamard matrices*, version 0.1.0, [doi:10.5281/zenodo.24802862](https://doi.org/10.5281/zenodo.24802862). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
